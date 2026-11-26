@@ -23,6 +23,7 @@ export const state = {
   group: GROUPS.includes(savedGroup) ? savedGroup : DEFAULT_GROUP,  // обрана черга
   favs: loadFavs(),                                                 // збережені черги (до MAX_FAVS)
   listMode: LIST_MODES.includes(savedListMode) ? savedListMode : 'off',
+  hidePast: storage.get('hidePast') === '1',                        // ховати проміжки, що вже минули
   json: storage.getJSON('cache', null),         // останній завантажений файл графіка
   prevJson: storage.getJSON('prevCache', null), // попередня версія, якщо графік змінювався
   fetchedAt: Number(storage.get('fetchedAt')) || 0,
@@ -44,6 +45,11 @@ export function setFavs(favs) {
 export function setListMode(mode) {
   state.listMode = mode;
   storage.set('listMode', mode);
+}
+
+export function setHidePast(hide) {
+  state.hidePast = !!hide;
+  storage.set('hidePast', hide ? '1' : '0');
 }
 
 // Новий файл графіка: якщо розклад змінився, поточний стає «попереднім».

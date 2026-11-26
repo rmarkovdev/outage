@@ -33,23 +33,27 @@ function loadingHeadline() {
 }
 
 // Список проміжків однієї доби. nowIdx — поточний півгодинний слот (лише для сьогодні),
-// щоб підсвітити проміжок, що триває зараз.
+// щоб підсвітити проміжок, що триває зараз, і приглушити ті, що вже минули.
 function dayList(title, slots, nowIdx) {
   const section = body => `<section class="day">${body}</section>`;
   if (!slots) return section(`<h2>${title}</h2><p class="muted">Графік ще не опубліковано</p>`);
 
   const onMode = state.listMode === 'on';
-  const list = periods(slots, state.listMode);
-  if (!list.length) {
+  const all = periods(slots, state.listMode);
+  if (!all.length) {
     const msg = onMode ? '<p class="muted">Світла за графіком не буде</p>' : '<p class="free">Без відключень</p>';
     return section(`<h2>${title}</h2>${msg}`);
   }
+  const isPast = iv => nowIdx != null && nowIdx >= iv.end;
+  const list = state.hidePast ? all.filter(iv => !isPast(iv)) : all;
+  if (!list.length) return section(`<h2>${title}</h2><p class="muted">Усі проміжки вже минули</p>`);
 
   const totalMin = slots.filter(s => s === (onMode ? 'on' : 'off')).length * 30;
   const total = totalMin ? (onMode ? 'зі світлом ' : 'без світла ') + duration(totalMin) : '';
   const rows = list.map(iv => {
     const now = nowIdx != null && nowIdx >= iv.start && nowIdx < iv.end;
-    return `<li class="${iv.state}${now ? ' now' : ''}"${now ? ' aria-current="time"' : ''}>
+    const past = isPast(iv);
+    return `<li class="${iv.state}${now ? ' now' : ''}${past ? ' past' : ''}"${now ? ' aria-current="time"' : ''}>
       <span class="range">${hhmm(iv.start * 30)}–${hhmm(iv.end * 30)}</span>
       <span class="len">${now ? '<b class="now-tag">зараз</b>' : ''}${iv.state === 'maybe' ? 'можливо, ' : ''}${duration((iv.end - iv.start) * 30)}</span></li>`;
   }).join('');

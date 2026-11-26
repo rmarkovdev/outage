@@ -13,7 +13,7 @@
 
 import { GROUPS, LIST_MODES, REFRESH_MS, RENDER_MS } from './config.js';
 import { toggleFav, nextFav } from './favs.js';
-import { state, setGroup, setFavs, setListMode } from './state.js';
+import { state, setGroup, setFavs, setListMode, setHidePast } from './state.js';
 import { loadSchedule } from './data.js';
 import { render, renderQuick } from './view.js';
 import { onHorizontalSwipe, playSwipeAnimation, initGlowFade, disablePinchZoom } from './gestures.js';
@@ -68,6 +68,24 @@ function initListMode() {
   });
 }
 
+// Налаштування: діалог з опціями. Зміни застосовуються тільки після «Зберегти».
+function initSettings() {
+  const dlg = $('#settings');
+  const form = $('#settings-form');
+  const box = form.elements.hidePast;
+  $('#settings-open').addEventListener('click', () => {
+    box.checked = state.hidePast;   // завжди показуємо збережене значення
+    dlg.showModal();
+  });
+  $('#settings-cancel').addEventListener('click', () => dlg.close());
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    setHidePast(box.checked);
+    render();
+    dlg.close();
+  });
+}
+
 function initCompare() {
   $('#compare').addEventListener('click', () => {
     state.compare = !state.compare;
@@ -101,6 +119,7 @@ initQuick();
 initSwipe();
 initListMode();
 initCompare();
+initSettings();
 initRefreshButton();
 initGlowFade();
 disablePinchZoom();

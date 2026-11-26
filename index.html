@@ -110,8 +110,23 @@
       <a href="https://www.poe.pl.ua/disconnection/power-outages/" target="_blank" rel="noopener">poe.pl.ua</a>.
       Дані: <a href="https://github.com/yaroslav2901/OE_OUTAGE_DATA" target="_blank" rel="noopener">OE_OUTAGE_DATA</a>.</p>
     <p id="version"></p>
+    <button id="settings-open" type="button" class="settings-btn">Налаштування</button>
   </footer>
 </main>
+
+<dialog id="settings" class="settings" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <h2 id="settings-title">Налаштування</h2>
+    <label class="opt">
+      <input type="checkbox" name="hidePast">
+      <span>Сховати минулі проміжки</span>
+    </label>
+    <div class="settings-actions">
+      <button type="button" id="settings-cancel">Скасувати</button>
+      <button type="submit" class="save">Зберегти</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
