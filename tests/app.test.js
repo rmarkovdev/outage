@@ -95,12 +95,13 @@ test('VERSION in js/config.js matches CACHE in sw.js', () => {
   assert.equal(sw.match(/const CACHE = 'svitlo-v(\d+)'/)[1], String(A.VERSION));
 });
 
-test('toggleFav: add, remove, keep at most two', () => {
+test('toggleFav: add, remove, keep at most three', () => {
   assert.deepEqual(A.toggleFav([], '2.2'), ['2.2']);
   assert.deepEqual(A.toggleFav(['2.2'], '4.1'), ['2.2', '4.1']);
   assert.deepEqual(A.toggleFav(['2.2', '4.1'], '2.2'), ['4.1']);
-  assert.deepEqual(A.toggleFav(['2.2', '4.1'], '3.1'), ['4.1', '3.1']);
-  assert.equal(A.MAX_FAVS, 2);
+  assert.deepEqual(A.toggleFav(['2.2', '4.1'], '3.1'), ['2.2', '4.1', '3.1']);
+  assert.deepEqual(A.toggleFav(['2.2', '4.1', '3.1'], '1.1'), ['4.1', '3.1', '1.1']);
+  assert.equal(A.MAX_FAVS, 3);
 });
 
 test('scheduleChanged: only a change in a day present in both counts', () => {
